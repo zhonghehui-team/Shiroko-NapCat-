@@ -1,0 +1,163 @@
+name: Release
+
+# Self-contained release pipeline for Shiroko-NapCat.
+# The upstream pipeline depended on NapNeko repositories and secrets that no
+# longer exist, so this workflow only relies on the default GITHUB_TOKEN.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version tag (e.g. v4.18.42-shiroko.1)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build NapCat.${{ matrix.target.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - name: Framework
+            build_cmd: build:framework
+            src_dir: packages/napcat-framework/dist
+            dist_dir: NapCat.Framework
+          - name: Shell
+            build_cmd: build:shell
+            src_dir: packages/napcat-shell/dist
+            dist_dir: NapCat.Shell
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20.x
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF#refs/tags/}"
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$'; then
+            echo "Invalid version: $VERSION" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building version $VERSION"
+
+      - name: Install dependencies
+        run: pnpm i --frozen-lockfile
+
+      - name: Build WebUI
+        run: pnpm --filter napcat-webui-frontend run build
+
+      - name: Build ${{ matrix.target.name }}
+        env:
+          NAPCAT_VERSION: ${{ steps.version.outputs.version }}
+        run: pnpm run ${{ matrix.target.build_cmd }}
+
+      - name: Build builtin plugin
+        env:
+          NAPCAT_VERSION: ${{ steps.version.outputs.version }}
+        run: pnpm --filter napcat-plugin-builtin run build
+
+      - name: Assemble distribution
+        run: |
+          set -euo pipefail
+          rm -rf "${{ matrix.target.dist_dir }}"
+          mv "${{ matrix.target.src_dir }}" "${{ matrix.target.dist_dir }}"
+          cd "${{ matrix.target.dist_dir }}"
+          # --omit=dev still resolves dev peer dependencies; remove build tooling first.
+          npm pkg delete devDependencies
+          npm install --omit=dev --no-audit --no-fund
+          rm -f package-lock.json
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: NapCat.${{ matrix.target.name }}
+          path: ${{ matrix.target.dist_dir }}
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF#refs/tags/}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v7
+        with:
+          path: ./artifacts
+
+      - name: Package zips
+        run: |
+          set -euo pipefail
+          for name in NapCat.Framework NapCat.Shell; do
+            if [ -d "artifacts/$name" ]; then
+              (cd "artifacts/$name" && zip -qr "../../$name.zip" .)
+            fi
+          done
+          ls -lh ./*.zip
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20.x
+
+      - name: Generate release notes
+        env:
+          CURRENT_TAG: ${{ steps.version.outputs.version }}
+        run: node .github/scripts/generate-release-notes.mjs "$CURRENT_TAG" "$GITHUB_REPOSITORY" CHANGELOG.md
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: Shiroko-NapCat ${{ steps.version.outputs.version }}
+          body_path: CHANGELOG.md
+          files: |
+            NapCat.Framework.zip
+            NapCat.Shell.zip
+          draft: false
+          prerelease: ${{ contains(steps.version.outputs.version, '-') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

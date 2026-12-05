@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import https from 'https';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -82,6 +83,20 @@ export default function vitePluginNapcatVersion () {
     } catch { }
   }
 
+  // 本地源码构建时（例如尚未推送或离线），回退到本地 git tag，避免版本号退化成 1.0.0-dev
+  function readLocalGitTag () {
+    try {
+      const tag = execFileSync('git', ['describe', '--tags', '--abbrev=0'], {
+        cwd: __dirname,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      const { valid, normalized } = validateVersion(tag);
+      if (valid) return normalized;
+    } catch { }
+    return null;
+  }
+
   async function fetchLatestTag () {
     const url = `https://api.github.com/repos/${owner}/${repo}/tags`;
     return new Promise((resolve, reject) => {
@@ -139,6 +154,11 @@ export default function vitePluginNapcatVersion () {
       return tag;
     } catch (e) {
       console.warn('[vite-plugin-napcat-version] Failed to fetch tag:', e.message);
+      const localTag = readLocalGitTag();
+      if (localTag) {
+        console.log(`[vite-plugin-napcat-version] Falling back to local git tag: ${localTag}`);
+        return localTag;
+      }
       return cached ?? fallbackVersion;
     }
   }
