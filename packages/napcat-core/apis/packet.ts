@@ -62,6 +62,9 @@ export class NTQQPacketApi {
     }
     if (resolved.source === 'override') {
       this.logger.log(`[Core] [Packet] 使用外部偏移表: ${resolved.key}`);
+    } else if (resolved.source === 'fallback' && resolved.fallbackFrom) {
+      this.logger.logWarn(`[Core] [Packet] 未找到 ${resolved.key} 的精确偏移，已按 NAPCAT_PACKET_OFFSET_AUTO_SELECT 自动回退到 ${resolved.fallbackFrom}（可能不兼容，请优先使用精确适配版本）。`);
+      this.errStack.push(`[WARN] auto-fallback offset: ${resolved.key} -> ${resolved.fallbackFrom}`);
     }
     if (this.core.configLoader.configData.packetBackend === 'disable') {
       const err = '[Core] [Packet] 已禁用PacketBackend，NapCat.Packet将不会加载！';

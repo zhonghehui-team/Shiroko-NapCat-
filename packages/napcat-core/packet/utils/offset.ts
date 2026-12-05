@@ -80,11 +80,59 @@ export function listSupportedOffsetVersions (table: OffsetTable, arch: string): 
     });
 }
 
+function parseVersionTuple (version: string): number[] {
+  return version.split(/[.-]/).map((x) => {
+    const n = Number(x);
+    return Number.isFinite(n) ? n : -1;
+  });
+}
+
+function versionDistance (a: string, b: string): number {
+  const pa = parseVersionTuple(a);
+  const pb = parseVersionTuple(b);
+  let score = 0;
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] ?? -1;
+    const db = pb[i] ?? -1;
+    if (da === db) continue;
+    // weight earlier segments more heavily; build number(last) matters but less than major/minor
+    const weight = i === 0 ? 1_000_000 : i === 1 ? 100_000 : i === 2 ? 10_000 : 100;
+    score += weight * Math.abs(da - db);
+  }
+  return score;
+}
+
+function pickNearestSupportedKey (supported: string[], version: string, arch: string): string | null {
+  if (supported.length === 0) return null;
+  const suffix = `-${arch}`;
+  let best: string | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+  for (const key of supported) {
+    const v = key.endsWith(suffix) ? key.slice(0, -suffix.length) : key;
+    const score = versionDistance(version, v);
+    if (score < bestScore) {
+      bestScore = score;
+      best = key;
+    }
+  }
+  return best;
+}
+
+export type OffsetAutoSelectMode = 'off' | 'nearest' | 'latest';
+
+export function getOffsetAutoSelectMode (): OffsetAutoSelectMode {
+  const raw = (process.env['NAPCAT_PACKET_OFFSET_AUTO_SELECT'] ?? '').trim().toLowerCase();
+  if (raw === 'nearest') return 'nearest';
+  if (raw === 'latest') return 'latest';
+  return 'off';
+}
+
 export function resolveOffsetEntry (
   builtinTable: OffsetTable,
   version: string,
   arch: string,
-): { key: string; entry: OffsetEntry | null; supported: string[]; latest: string; source: 'builtin' | 'override' | 'none'; } {
+): { key: string; entry: OffsetEntry | null; supported: string[]; latest: string; source: 'builtin' | 'override' | 'fallback' | 'none'; fallbackFrom?: string; } {
   const key = `${version}-${arch}`;
   const overrides = loadOffsetOverrideTables();
   for (const table of overrides) {
@@ -101,9 +149,30 @@ export function resolveOffsetEntry (
   if (isOffsetEntry(entry)) {
     return { key, entry, supported, latest: supported[supported.length - 1] ?? 'unknown', source: 'builtin' };
   }
+
+  const mode = getOffsetAutoSelectMode();
+  if (mode !== 'off' && supported.length > 0) {
+    const fallbackKey = mode === 'latest'
+      ? supported[supported.length - 1]
+      : pickNearestSupportedKey(supported, version, arch);
+    if (fallbackKey) {
+      const fallbackEntry = merged[fallbackKey];
+      if (isOffsetEntry(fallbackEntry)) {
+        return {
+          key,
+          entry: fallbackEntry,
+          supported,
+          latest: supported[supported.length - 1] ?? 'unknown',
+          source: 'fallback',
+          fallbackFrom: fallbackKey,
+        };
+      }
+    }
+  }
+
   return { key, entry: null, supported, latest: supported[supported.length - 1] ?? 'unknown', source: 'none' };
 }
 
 export function formatOffsetMissingMessage (kind: string, key: string, arch: string, supported: string[], latest: string): string {
-  return `[Core] [Packet] ${kind} 当前 QQ 版本/架构暂未适配：${key}。已支持的 ${arch} 版本（${supported.length}）：${supported.join(', ') || '无'}。最新已支持：${latest}。请安装已支持的 QQ 版本，或更新到最新 Shiroko-NapCat 发布版；也可通过环境变量 NAPCAT_PACKET_OFFSET_PATH 指定外部偏移表 JSON。`;
+  return `[Core] [Packet] ${kind} 当前 QQ 版本/架构暂未适配：${key}。已支持的 ${arch} 版本（${supported.length}）：${supported.join(', ') || '无'}。最新已支持：${latest}。请安装已支持的 QQ 版本，或更新到最新 Shiroko-NapCat 发布版；也可通过环境变量 NAPCAT_PACKET_OFFSET_PATH 指定外部偏移表 JSON，或设置 NAPCAT_PACKET_OFFSET_AUTO_SELECT=nearest/latest 启用自动回退（有风险）。`;
 }

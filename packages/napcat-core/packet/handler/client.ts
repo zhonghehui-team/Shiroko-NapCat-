@@ -210,6 +210,8 @@ export class NativePacketHandler {
       }
       if (resolved.source === 'override') {
         this.logger.log(`[PacketHandler] 使用外部偏移表: ${resolved.key}`);
+      } else if (resolved.source === 'fallback' && resolved.fallbackFrom) {
+        this.logger.logWarn(`[PacketHandler] 未找到 ${resolved.key} 的精确偏移，已按 NAPCAT_PACKET_OFFSET_AUTO_SELECT 自动回退到 ${resolved.fallbackFrom}（可能不兼容，请优先使用精确适配版本）。`);
       }
       const platform = process.platform + '.' + process.arch;
       if (!this.supportedPlatforms.includes(platform)) {
