@@ -32,7 +32,7 @@ export const GoCQHTTPActionsExamples = {
     response: {},
   },
   DownloadFile: {
-    payload: { url: 'https://example.com/file.png', thread_count: 1, headers: 'User-Agent: NapCat' },
+    payload: { url: 'https://example.com/file.png', thread_count: 1, headers: 'User-Agent: Shiroko-NapCat' },
     response: { file: '/path/to/downloaded/file' },
   },
   GetFriendMsgHistory: {

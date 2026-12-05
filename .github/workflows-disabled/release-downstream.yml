@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
-      - name: Get Latest NapCat Version
+      - name: Get Latest Shiroko-NapCat Version
         id: get_version
         run: |
           if [ -n "${{ inputs.tag_name }}" ]; then
@@ -30,7 +30,7 @@ jobs:
             latest_tag=$(git describe --tags $(git rev-list --tags --max-count=1))
           fi
           version=${latest_tag#v}
-          echo "Debug: Latest NapCat Version is ${latest_tag}, version is ${version}"
+          echo "Debug: Latest Shiroko-NapCat Version is ${latest_tag}, version is ${version}"
           echo "latest_tag=${latest_tag}" >> $GITHUB_OUTPUT
           echo "version=${version}" >> $GITHUB_OUTPUT
 
@@ -64,7 +64,7 @@ jobs:
       - name: Checkout NapCatDocs
         uses: actions/checkout@v5
         with:
-          repository: NapNeko/NapCatDocs
+          repository: zhonghehui-team/Shiroko-NapCat-
           token: ${{ secrets.NAPCAT_BUILD }}
           path: napcat-docs
 
@@ -89,7 +89,7 @@ jobs:
     needs: get-version
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger NapCat-Docker docker-publish workflow
+      - name: Trigger Shiroko-NapCat-Docker docker-publish workflow
         env:
           GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
           NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
@@ -97,36 +97,36 @@ jobs:
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCat-Docker/actions/workflows/docker-publish.yml/dispatches \
+            https://api.github.com/repos/zhonghehui-team/Shiroko-NapCat--Docker/actions/workflows/docker-publish.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\"}}"
 
   framework-docker:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger NapCat-Framework-Docker docker-publish workflow
+      - name: Trigger Shiroko-NapCat-Framework-Docker docker-publish workflow
         env:
           GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
         run: |
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCat.Docker.Framework/actions/workflows/docker-image.yml/dispatches \
+            https://api.github.com/repos/zhonghehui-team/Shiroko-NapCat-.Docker.Framework/actions/workflows/docker-image.yml/dispatches \
             -d '{"ref":"main"}'
 
   appimage:
     needs: get-version
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger NapCat AppImage build workflow
+      - name: Trigger Shiroko-NapCat AppImage build workflow
         env:
           GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
           NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
         run: |
-          echo "Debug: Triggering NapCat AppImage with napcat_version=${NAPCAT_VERSION}"
+          echo "Debug: Triggering Shiroko-NapCat AppImage with napcat_version=${NAPCAT_VERSION}"
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatAppImageBuild/actions/workflows/release.yml/dispatches \
+            https://api.github.com/repos/zhonghehui-team/Shiroko-NapCat-/actions/workflows/release.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_version_x86_64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_version_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"
 
   node-shell:
@@ -136,20 +136,20 @@ jobs:
       GH_TOKEN: ${{ secrets.NAPCAT_BUILD }}
       NAPCAT_VERSION: ${{ needs.get-version.outputs.latest_tag }}
     steps:
-      - name: Trigger NapCat NodeLoader release workflow
+      - name: Trigger Shiroko-NapCat NodeLoader release workflow
         run: |
-          echo "Debug: Triggering NapCat NodeLoader release with napcat_version=${NAPCAT_VERSION}"
+          echo "Debug: Triggering Shiroko-NapCat NodeLoader release with napcat_version=${NAPCAT_VERSION}"
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatLinuxNodeLoader/actions/workflows/release.yml/dispatches \
+            https://api.github.com/repos/zhonghehui-team/Shiroko-NapCat-/actions/workflows/release.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_url_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"
 
-      - name: Trigger NapCat NodeLoader docker workflow
+      - name: Trigger Shiroko-NapCat NodeLoader docker workflow
         run: |
-          echo "Debug: Triggering NapCat NodeLoader docker with napcat_version=${NAPCAT_VERSION}"
+          echo "Debug: Triggering Shiroko-NapCat NodeLoader docker with napcat_version=${NAPCAT_VERSION}"
           curl -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/NapNeko/NapCatLinuxNodeLoader/actions/workflows/docker-publish.yml/dispatches \
+            https://api.github.com/repos/zhonghehui-team/Shiroko-NapCat-/actions/workflows/docker-publish.yml/dispatches \
             -d "{\"ref\":\"main\",\"inputs\":{\"napcat_version\":\"${NAPCAT_VERSION}\",\"qq_url_amd64\":\"${{ env.QQ_URL_X86_64 }}\",\"qq_url_arm64\":\"${{ env.QQ_URL_ARM64 }}\"}}"

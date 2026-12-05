@@ -19,14 +19,14 @@ export default class GetVersionInfo extends OneBotAction<void, ReturnType> {
   override actionTags = ['系统接口'];
   override payloadExample = {};
   override returnExample = {
-    app_name: 'NapCat.Onebot',
+    app_name: 'Shiroko-NapCat.Onebot',
     protocol_version: 'v11',
     app_version: '1.0.0',
   };
 
   async _handle (): Promise<ReturnType> {
     return {
-      app_name: 'NapCat.Onebot',
+      app_name: 'Shiroko-NapCat.Onebot',
       protocol_version: 'v11',
       app_version: napCatVersion,
     };

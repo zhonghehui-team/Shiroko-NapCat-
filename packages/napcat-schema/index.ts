@@ -543,7 +543,7 @@ function createOpenAPIDocument (): Record<string, unknown> {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'NapCat OneBot 11 HTTP API',
+      title: 'Shiroko-NapCat OneBot 11 HTTP API',
       description: 'NapCatOneBot11 HTTP POST 接口文档',
       version: napCatVersion,
     },

@@ -33,7 +33,7 @@ export class NTQQMsgApi {
   }
 
   async getMsgEmojiLikesList (peer: Peer, msgSeq: string, emojiId: string, emojiType: string, cookie: string = '', count: number = 20) {
-    // 注意此处emojiType 可选值一般为1-2 2好像是unicode表情dec值 大部分情况 Taged Mlikiowa
+    // 注意此处emojiType 可选值一般为1-2 2好像是unicode表情dec值 大部分情况
     return this.context.session.getMsgService().getMsgEmojiLikesList(peer, msgSeq, emojiId, emojiType, cookie, false, count);
   }
 

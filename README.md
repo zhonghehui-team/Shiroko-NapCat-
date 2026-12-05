@@ -2,9 +2,9 @@
 
 # Shiroko-NapCat
 
-_Modern OneBot 11 protocol-side framework, continuing NapCat._
+_Modern OneBot 11 protocol-side framework, continuing Shiroko-NapCat._
 
-社区续作 · Community continuation of [NapCatQQ](https://github.com/NapNeko/NapCatQQ)
+社区续作 · Community continuation
 
 </div>
 
@@ -12,10 +12,10 @@ _Modern OneBot 11 protocol-side framework, continuing NapCat._
 
 ## 项目状态
 
-- 基于 NapCat 最后一份完整源码 **v4.18.42**（2026-10-30，commit `98d781d1`）继续维护。
+- 基于最后一份完整源码快照 **v4.18.42**（2026-10-30，commit `98d781d1`）继续维护。
 - 短期目标：保持 OneBot 11、现有 HTTP / WebSocket / WebUI 接口与配置格式兼容，修复问题、补齐构建与发布流程。
 - 中期目标：跟进 NTQQ 客户端更新，维护加载器、协议字段与平台适配。
-- 本项目为社区续作，**非官方**，与 NapNeko / 腾讯无隶属关系。
+- 本项目为社区续作，**非官方**，与腾讯无隶属关系。
 
 > 仅用于学习、研究与个人自动化。请遵守当地法律法规及腾讯服务条款，自行承担使用风险。
 
@@ -23,19 +23,17 @@ _Modern OneBot 11 protocol-side framework, continuing NapCat._
 
 | 项目 | 说明 |
 |:-:|:--|
-| 上游 | [NapNeko/NapCatQQ](https://github.com/NapNeko/NapCatQQ) |
-| 原始版权 | Copyright © 2024 Mlikiowa |
 | 基线版本 | v4.18.42 / `98d781d19815d1625b24d717ce280ecf0a4f6d0c` |
 | 授权 | 在原始作者许可下继续维护，详见 [NOTICE.md](NOTICE.md) |
 
-原始 `LICENSE` 完整保留在仓库根目录。`NapCat` 名称、Logo 及相关社区资产归其原始权利人所有。
+原始 `LICENSE` 完整保留在仓库根目录。
 
 ## 快速开始
 
-当前版本仍沿用 NapCat 的使用方式：
+当前版本仍沿用 Shiroko-NapCat 的使用方式：
 
 1. 安装并登录 NTQQ。
-2. 使用本仓库构建的 Shell / Framework 加载 NapCat。
+2. 使用本仓库构建的 Shell / Framework 加载 Shiroko-NapCat。
 3. 通过 WebUI 配置 OneBot 11 网络（HTTP / WebSocket）。
 
 构建产物与使用说明会随后续版本更新。历史版本结构与文档可参考上游快照。
@@ -91,7 +89,7 @@ packages/
 
 ## 致谢
 
-- [NapCatQQ](https://github.com/NapNeko/NapCatQQ) 原作者 Mlikiowa 及所有贡献者
+- 上游社区的所有贡献者
 - [Lagrange.Core](https://github.com/LagrangeDev/Lagrange.Core)
 - [AstrBot](https://github.com/AstrBotDevs/AstrBot)
 - [MaiBot](https://github.com/MaiM-with-u/MaiBot)

@@ -7,9 +7,9 @@ describe('loadQQWrapper', () => {
   const originalWrapperPath = process.env['NAPCAT_WRAPPER_PATH'];
 
   beforeEach(() => {
-    process.env['NAPCAT_WRAPPER_PATH'] = 'E:\\NapCat\\wrapper.node';
+    process.env['NAPCAT_WRAPPER_PATH'] = 'E:\\Shiroko-NapCat\\wrapper.node';
     vi.spyOn(process, 'dlopen').mockImplementation(() => {
-      throw new Error('The specified module could not be found.\r\n\\\\?\\E:\\NapCat\\wrapper.node');
+      throw new Error('The specified module could not be found.\r\n\\\\?\\E:\\Shiroko-NapCat\\wrapper.node');
     });
   });
 

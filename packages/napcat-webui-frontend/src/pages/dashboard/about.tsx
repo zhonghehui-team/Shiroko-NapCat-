@@ -213,7 +213,7 @@ export default function AboutPage () {
           关于 Shiroko-NapCat
         </h1>
         <div className='flex items-center gap-4 text-small text-default-500'>
-          <p>NapCat 社区续作 · 现代化、轻量级的 QQ 机器人框架</p>
+          <p>Shiroko-NapCat 社区续作 · 现代化、轻量级的 QQ 机器人框架</p>
           <Divider orientation='vertical' className='h-4' />
           <VersionInfo />
         </div>
@@ -232,7 +232,7 @@ export default function AboutPage () {
             </CardHeader>
             <CardBody className='py-4 text-default-600 leading-relaxed space-y-2'>
               <p>
-                Shiroko-NapCat 是已停止维护的 NapCat (瞌睡猫) 的社区续作。我们延续原有代码与协议兼容性，
+                Shiroko-NapCat 是已停止维护的 Shiroko-NapCat (瞌睡猫) 的社区续作。我们延续原有代码与协议兼容性，
                 继续利用 NTQQ 的底层能力，构建无需 GUI 即可在服务器端稳定运行的 Headless 框架。
               </p>
               <p>
@@ -308,9 +308,9 @@ export default function AboutPage () {
       {/* 底部版权 - 移出 grid 布局 */}
       <div className='w-full text-center text-tiny text-default-400 py-4 mt-auto flex flex-col items-center gap-1'>
         <p className='flex items-center justify-center gap-1'>
-          基于 NapCat 构建 · 由 Shiroko-NapCat 社区维护
+          基于 Shiroko-NapCat 构建 · 由 Shiroko-NapCat 社区维护
         </p>
-        <p>NapCat Limited Redistribution License © {new Date().getFullYear()}</p>
+        <p>Shiroko-NapCat Limited Redistribution License © {new Date().getFullYear()}</p>
       </div>
     </div>
   );

@@ -315,7 +315,7 @@ export default class QQManager {
   }
 
   // ============================================================
-  // NapCat 配置管理
+  // Shiroko-NapCat 配置管理
   // ============================================================
 
   public static async getNapCatConfig () {

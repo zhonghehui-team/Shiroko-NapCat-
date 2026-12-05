@@ -24,9 +24,9 @@ export class NapCatPathWrapper {
     if (process.env['NAPCAT_WORKDIR']) {
       writePath = process.env['NAPCAT_WORKDIR'];
     } else if (qqDataDir) {
-      writePath = path.join(qqDataDir, 'NapCat');
+      writePath = path.join(qqDataDir, 'Shiroko-NapCat');
     } else if (os.platform() === 'darwin') {
-      writePath = path.join(os.homedir(), 'Library', 'Application Support', 'QQ', 'NapCat');
+      writePath = path.join(os.homedir(), 'Library', 'Application Support', 'QQ', 'Shiroko-NapCat');
     } else {
       writePath = this.binaryPath;
     }

@@ -20,7 +20,7 @@ export class GetRkeyServer extends GetPacketStatusDepends<void, GetRkeyServerRet
     private_rkey: '&rkey=123456789',
     group_rkey: '&rkey=123456789',
     expired_time: 1694560000,
-    name: 'NapCat 4',
+    name: 'Shiroko-NapCat 4',
   };
 
   override payloadSchema = Type.Object({});
@@ -48,7 +48,7 @@ export class GetRkeyServer extends GetPacketStatusDepends<void, GetRkeyServerRet
       private_rkey: privateRkeyItem ? privateRkeyItem.rkey : undefined,
       group_rkey: groupRkeyItem ? groupRkeyItem.rkey : undefined,
       expired_time: this.expiryTime,
-      name: 'NapCat 4',
+      name: 'Shiroko-NapCat 4',
     };
 
     return this.rkeyCache;

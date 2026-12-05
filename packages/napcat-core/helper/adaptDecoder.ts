@@ -1,4 +1,4 @@
-// TODO: further refactor in NapCat.Packet v2
+// TODO: further refactor in Shiroko-NapCat.Packet v2
 import { NapProtoMsg, ProtoField, ScalarType } from 'napcat-protobuf';
 
 const LikeDetail = {

@@ -59,7 +59,7 @@ export class ForwardMsgBuilder {
     if (!news) {
       news = msg.length === 0
         ? [{
-          text: 'Nya~ This message is send from NapCat.Packet!',
+          text: 'Nya~ This message is send from Shiroko-NapCat.Packet!',
         }]
         : msg.map(m => ({
           text: `${m.senderName}: ${m.msg?.map(msg => msg.preview).join('')}`,

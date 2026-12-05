@@ -7,8 +7,8 @@
  * 用法:
  *   node .github/scripts/publish-release-hash.mjs \
  *     --version    v4.9.0 \
- *     --shell      ./artifacts/NapCat.Shell/napcat.mjs \
- *     --framework  ./artifacts/NapCat.Framework/napcat.mjs \
+ *     --shell      ./artifacts/Shiroko-NapCat.Shell/napcat.mjs \
+ *     --framework  ./artifacts/Shiroko-NapCat.Framework/napcat.mjs \
  *     --file       ./hash-repo/release.json
  */
 

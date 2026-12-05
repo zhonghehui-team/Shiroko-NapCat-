@@ -1,7 +1,7 @@
 name: Release
 
 # Self-contained release pipeline for Shiroko-NapCat.
-# The upstream pipeline depended on NapNeko repositories and secrets that no
+# The upstream pipeline depended on zhonghehui-team repositories and secrets that no
 # longer exist, so this workflow only relies on the default GITHUB_TOKEN.
 
 on:
@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build NapCat.${{ matrix.target.name }}
+    name: Build Shiroko-NapCat.${{ matrix.target.name }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -36,11 +36,11 @@ jobs:
           - name: Framework
             build_cmd: build:framework
             src_dir: packages/napcat-framework/dist
-            dist_dir: NapCat.Framework
+            dist_dir: Shiroko-NapCat.Framework
           - name: Shell
             build_cmd: build:shell
             src_dir: packages/napcat-shell/dist
-            dist_dir: NapCat.Shell
+            dist_dir: Shiroko-NapCat.Shell
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -103,7 +103,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v6
         with:
-          name: NapCat.${{ matrix.target.name }}
+          name: Shiroko-NapCat.${{ matrix.target.name }}
           path: ${{ matrix.target.dist_dir }}
 
   release:
@@ -141,7 +141,7 @@ jobs:
       - name: Package zips
         run: |
           set -euo pipefail
-          for name in NapCat.Framework NapCat.Shell; do
+          for name in Shiroko-NapCat.Framework Shiroko-NapCat.Shell; do
             if [ -d "artifacts/$name" ]; then
               (cd "artifacts/$name" && zip -qr "../../$name.zip" .)
             fi

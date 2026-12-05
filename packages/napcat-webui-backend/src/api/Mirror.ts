@@ -38,7 +38,7 @@ async function testMirrorLatency (mirror: string, testUrl: string, timeout: numb
         method: 'HEAD',
         timeout,
         headers: {
-          'User-Agent': 'NapCat-Mirror-Test',
+          'User-Agent': 'Shiroko-NapCat-Mirror-Test',
         },
       }, (res) => {
         const statusCode = res.statusCode || 0;

@@ -67,7 +67,7 @@ export class NTQQPacketApi {
       this.errStack.push(`[WARN] auto-fallback offset: ${resolved.key} -> ${resolved.fallbackFrom}`);
     }
     if (this.core.configLoader.configData.packetBackend === 'disable') {
-      const err = '[Core] [Packet] 已禁用PacketBackend，NapCat.Packet将不会加载！';
+      const err = '[Core] [Packet] 已禁用PacketBackend，Shiroko-NapCat.Packet将不会加载！';
       this.logger.logError(err);
       this.errStack.push(err);
       return false;

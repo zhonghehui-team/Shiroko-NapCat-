@@ -81,7 +81,7 @@ async function main (): Promise<void> {
       const shellUrl = `${downloadBase}/NapCat.Shell.zip`;
       const originalScript = script;
       script = script.replace(
-        /napcat_download_url="\$\{target_proxy:\+\$\{target_proxy\}\/\}https:\/\/github\.com\/zhonghehui-team\/Shiroko-NapCat-\/releases\/latest\/download\/NapCat\.Shell\.zip"/g,
+        /napcat_download_url="\$\{target_proxy:\+\$\{target_proxy\}\/\}https:\/\/github\.com\/zhonghehui-team\/Shiroko-NapCat-\/releases\/latest\/download\/Shiroko-NapCat\.Shell\.zip"/g,
         `napcat_download_url="\${target_proxy:+\${target_proxy}/}${shellUrl}"`
       );
       if (script === originalScript) {
@@ -122,7 +122,7 @@ async function main (): Promise<void> {
   const directInstallUrl = `${downloadBase}/install.sh`;
   const proxyInstallUrl = toProxyUrl(directInstallUrl);
   const releaseBody = [
-    `## NapCat PR #${prNumber} 测试版本`,
+    `## Shiroko-NapCat PR #${prNumber} 测试版本`,
     '',
     `- **版本**: \`${version}\``,
     `- **提交**: \`${prSha}\``,

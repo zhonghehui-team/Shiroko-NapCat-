@@ -1,6 +1,6 @@
 import { ChatType, ElementType, NapCatCore, NTQQMsgApi } from './index';
 
-console.log('--- NapCat Types Manual Test ---');
+console.log('--- Shiroko-NapCat Types Manual Test ---');
 
 // 测试枚举值 (napcat-core enums)
 console.log('ChatType.KCHATTYPEGROUP:', ChatType.KCHATTYPEGROUP);

@@ -1,4 +1,4 @@
-# NapCat WebUI
+# Shiroko-NapCat WebUI
 
 ## 功能
 
@@ -19,7 +19,7 @@
 
 # Related Projects
 
-- [NapCat](https://github.com/NapNeko/NapCatQQ/)
+- [Shiroko-NapCat](https://github.com/zhonghehui-team/Shiroko-NapCat-/)
 - [Karin](https://github.com/KarinJS/Karin/)
 
 # Thanks to

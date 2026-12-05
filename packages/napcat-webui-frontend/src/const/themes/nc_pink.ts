@@ -250,7 +250,7 @@ const theme: ThemeConfig = {
 };
 export default {
   theme,
-  author: 'NapCat',
+  author: 'Shiroko-NapCat',
   name: 'nc_pink',
   description: 'Shiroko-NapCat Pink Theme',
 } satisfies ThemeInfo;

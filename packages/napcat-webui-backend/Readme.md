@@ -1,3 +1,3 @@
-# The Path of NapCatQQ
+# The Path of Shiroko-NapCat
 
-Tiny WebUi Backend for NapCatQQ
+Tiny WebUi Backend for Shiroko-NapCat

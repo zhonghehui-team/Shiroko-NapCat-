@@ -207,7 +207,7 @@ jobs:
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v6
         with:
-          name: NapCat.Framework
+          name: Shiroko-NapCat.Framework
           path: workspace/framework-dist
           retention-days: 5
 
@@ -276,7 +276,7 @@ jobs:
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v6
         with:
-          name: NapCat.Shell
+          name: Shiroko-NapCat.Shell
           path: workspace/shell-dist
           retention-days: 5
 
@@ -312,15 +312,15 @@ jobs:
         if: needs.build-framework.outputs.status == 'success'
         uses: actions/download-artifact@v6
         with:
-          name: NapCat.Framework
-          path: ./artifacts/NapCat.Framework
+          name: Shiroko-NapCat.Framework
+          path: ./artifacts/Shiroko-NapCat.Framework
 
       - name: Download Shell artifact
         if: needs.build-shell.outputs.status == 'success'
         uses: actions/download-artifact@v6
         with:
-          name: NapCat.Shell
-          path: ./artifacts/NapCat.Shell
+          name: Shiroko-NapCat.Shell
+          path: ./artifacts/Shiroko-NapCat.Shell
 
       - name: Publish release
         id: publish
@@ -415,7 +415,7 @@ jobs:
           PR_SHA: ${{ inputs.pr_sha }}
           PR_HEAD_REPO: ${{ inputs.pr_head_repo }}
           SOURCE_REPO: ${{ github.repository }}
-          RELEASE_REPO: NapNeko/napcat-pr-release
+          RELEASE_REPO: zhonghehui-team/Shiroko-NapCat-
         run: |
           if [ -z "${DISPATCH_PAT}" ]; then
             echo "::warning::PR_RELEASE_PAT secret 未配置，跳过 Docker 测试镜像构建"

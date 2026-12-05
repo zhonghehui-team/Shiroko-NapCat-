@@ -179,7 +179,7 @@ async function testMirrorLatency (mirror: string, timeout: number = 5000): Promi
         method: 'HEAD',
         timeout,
         headers: {
-          'User-Agent': 'NapCat-Mirror-Test',
+          'User-Agent': 'Shiroko-NapCat-Mirror-Test',
         },
       }, (res) => {
         const statusCode = res.statusCode || 0;
@@ -374,7 +374,7 @@ export async function testUrlHead (url: string, timeout: number = 5000): Promise
       method: 'HEAD',
       timeout,
       headers: {
-        'User-Agent': 'NapCat-Mirror-Test',
+        'User-Agent': 'Shiroko-NapCat-Mirror-Test',
       },
     }, (res) => {
       const statusCode = res.statusCode || 0;
@@ -423,7 +423,7 @@ export async function validateUrl (url: string, timeout: number = 5000): Promise
       method: 'HEAD',
       timeout,
       headers: {
-        'User-Agent': 'NapCat-Mirror-Test',
+        'User-Agent': 'Shiroko-NapCat-Mirror-Test',
       },
     }, (res) => {
       const statusCode = res.statusCode || 0;
@@ -720,7 +720,7 @@ export async function getGitHubRelease (
       const url = endpoint.replace('https://api.github.com', apiBase);
       const response = await PromiseTimer(
         RequestUtil.HttpGetJson<any>(url, 'GET', undefined, {
-          'User-Agent': 'NapCat',
+          'User-Agent': 'Shiroko-NapCat',
           Accept: 'application/vnd.github.v3+json',
         }),
         currentConfig.timeout

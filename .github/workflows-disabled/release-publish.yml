@@ -11,11 +11,11 @@ on:
 permissions: write-all
 
 env:
-  RELEASE_NAME: "NapCat"
+  RELEASE_NAME: "Shiroko-NapCat"
 
 jobs:
   build:
-    name: Build NapCat.${{ matrix.target.name }}
+    name: Build Shiroko-NapCat.${{ matrix.target.name }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -42,7 +42,7 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 20.x
-      - name: Build NapCat.${{ matrix.target.name }}
+      - name: Build Shiroko-NapCat.${{ matrix.target.name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NAPCAT_VERSION: ${{ inputs.version }}
@@ -60,7 +60,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v6
         with:
-          name: NapCat.${{ matrix.target.name }}
+          name: Shiroko-NapCat.${{ matrix.target.name }}
           path: ${{ matrix.target.dist_dir }}
 
   assemble-windows-node:
@@ -120,7 +120,7 @@ jobs:
         run: |
           echo "$QQ_SHA256  /tmp/napcat-downloads/QQ_x64.exe" | sha256sum --check --strict -
 
-      - name: Assemble NapCat.Shell.Windows.Node.zip
+      - name: Assemble Shiroko-NapCat.Shell.Windows.Node.zip
         run: |
           set -euo pipefail
           TMPDIR=$(mktemp -d)
@@ -143,16 +143,16 @@ jobs:
           # -----------------------------
           # 3) 创建输出目录
           # -----------------------------
-          OUT_DIR="$GITHUB_WORKSPACE/NapCat.Shell.Windows.Node"
-          mkdir -p "$OUT_DIR/NapCat.Shell.Windows.Node"
+          OUT_DIR="$GITHUB_WORKSPACE/Shiroko-NapCat.Shell.Windows.Node"
+          mkdir -p "$OUT_DIR/Shiroko-NapCat.Shell.Windows.Node"
 
           # -----------------------------
           # 4) 解压 NapCat.Shell.zip 到 napcat
           # -----------------------------
-          cp -a "$GITHUB_WORKSPACE/artifacts/NapCat.Shell/." "$OUT_DIR/napcat/"
+          cp -a "$GITHUB_WORKSPACE/artifacts/Shiroko-NapCat.Shell/." "$OUT_DIR/napcat/"
 
           # -----------------------------
-          # 5) 拷贝 QQ 文件到 NapCat.Shell.Windows.Node
+          # 5) 拷贝 QQ 文件到 Shiroko-NapCat.Shell.Windows.Node
           # -----------------------------
           QQ_TARGETS=("avif_convert.dll" "broadcast_ipc.dll" "config.json" "crypto.dll" "ssl.dll" "libglib-2.0-0.dll" "libgobject-2.0-0.dll" "libvips-42.dll" "ncnn.dll" "opencv.dll" "package.json" "QBar.dll" "wrapper.node" "LightQuic.dll")
           for name in "${QQ_TARGETS[@]}"; do
@@ -179,15 +179,15 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/packages/napcat-develop/QQNT.dll" "$OUT_DIR/" || true
 
           # -----------------------------
-          # 7) 拷贝 Node.exe 到 NapCat.Shell.Windows.Node
+          # 7) 拷贝 Node.exe 到 Shiroko-NapCat.Shell.Windows.Node
           # -----------------------------
           cp -a "$NODE_EXTRACT/node-v$NODE_VERSION-win-x64/node.exe" "$OUT_DIR/" || true
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v6
         with:
-          name: NapCat.Shell.Windows.Node
-          path: NapCat.Shell.Windows.Node
+          name: Shiroko-NapCat.Shell.Windows.Node
+          path: Shiroko-NapCat.Shell.Windows.Node
 
   validate-windows-node:
     needs: assemble-windows-node
@@ -198,7 +198,7 @@ jobs:
           ref: ${{ inputs.version }}
       - uses: actions/download-artifact@v7
         with:
-          name: NapCat.Shell.Windows.Node
+          name: Shiroko-NapCat.Shell.Windows.Node
           path: windows-node
 
       - name: Verify bundled Node and QQ native dependencies
@@ -234,16 +234,16 @@ jobs:
         with:
           path: ./artifacts
 
-      - name: Download NapCat.Shell.Windows.OneKey.zip
+      - name: Download Shiroko-NapCat.Shell.Windows.OneKey.zip
         run: |
-            curl -L -o NapCat.Shell.Windows.OneKey.zip https://github.com/NapNeko/NapCatResource/raw/main/NapCat.Shell.Windows.OneKey.zip
+            curl -L -o Shiroko-NapCat.Shell.Windows.OneKey.zip https://github.com/zhonghehui-team/Shiroko-NapCat-/raw/main/Shiroko-NapCat.Shell.Windows.OneKey.zip
 
       - name: Zip Artifacts
         run: |
             cd artifacts
-            [ -d NapCat.Framework ] && (cd NapCat.Framework && zip -qr ../../NapCat.Framework.zip .)
-            [ -d NapCat.Shell ] && (cd NapCat.Shell && zip -qr ../../NapCat.Shell.zip .)
-            [ -d NapCat.Shell.Windows.Node ] && (cd NapCat.Shell.Windows.Node && zip -qr ../../NapCat.Shell.Windows.Node.zip .)
+            [ -d Shiroko-NapCat.Framework ] && (cd Shiroko-NapCat.Framework && zip -qr ../../NapCat.Framework.zip .)
+            [ -d Shiroko-NapCat.Shell ] && (cd Shiroko-NapCat.Shell && zip -qr ../../NapCat.Shell.zip .)
+            [ -d Shiroko-NapCat.Shell.Windows.Node ] && (cd Shiroko-NapCat.Shell.Windows.Node && zip -qr ../../Shiroko-NapCat.Shell.Windows.Node.zip .)
             cd ..
 
       - name: Use Node.js 20.x
@@ -260,13 +260,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.version }}
-          name: NapCat ${{ inputs.version }}
+          name: Shiroko-NapCat ${{ inputs.version }}
           body_path: CHANGELOG.md
           files: |
-            NapCat.Shell.Windows.Node.zip
+            Shiroko-NapCat.Shell.Windows.Node.zip
             NapCat.Framework.zip
             NapCat.Shell.zip
-            NapCat.Shell.Windows.OneKey.zip
+            Shiroko-NapCat.Shell.Windows.OneKey.zip
           draft: false
 
       - name: Setup pnpm
@@ -306,15 +306,15 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${{ inputs.version }}"
-          HASH_REPO="NapNeko/napcat-release-hash"
+          HASH_REPO="zhonghehui-team/Shiroko-NapCat-"
 
           gh auth setup-git
           gh repo clone "$HASH_REPO" hash-repo
 
           node .github/scripts/publish-release-hash.mjs \
             --version    "$VERSION" \
-            --shell      "./artifacts/NapCat.Shell/napcat.mjs" \
-            --framework  "./artifacts/NapCat.Framework/napcat.mjs" \
+            --shell      "./artifacts/Shiroko-NapCat.Shell/napcat.mjs" \
+            --framework  "./artifacts/Shiroko-NapCat.Framework/napcat.mjs" \
             --file       "./hash-repo/release.json"
 
           cd hash-repo

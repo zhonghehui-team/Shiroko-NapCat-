@@ -70,7 +70,7 @@ async function fetchPluginList (forceRefresh: boolean = false): Promise<PluginSt
 
         const response = await fetch(url, {
           headers: {
-            'User-Agent': 'NapCat-WebUI',
+            'User-Agent': 'Shiroko-NapCat-WebUI',
           },
           signal: AbortSignal.timeout(10000), // 10秒超时
         });
@@ -146,7 +146,7 @@ async function downloadFile (
 
     const response = await fetch(downloadUrl, {
       headers: {
-        'User-Agent': 'NapCat-WebUI',
+        'User-Agent': 'Shiroko-NapCat-WebUI',
       },
       signal: AbortSignal.timeout(timeout), // 使用传入的超时时间
     });
@@ -359,7 +359,7 @@ async function cachePluginIcon (pluginId: string, storePlugin: PluginStoreList['
     }
 
     const response = await fetch(avatarUrl, {
-      headers: { 'User-Agent': 'NapCat-WebUI' },
+      headers: { 'User-Agent': 'Shiroko-NapCat-WebUI' },
       signal: AbortSignal.timeout(15000),
       redirect: 'follow',
     });

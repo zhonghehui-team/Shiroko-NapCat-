@@ -5,9 +5,9 @@
 > 学习日期：2026-12-05
 > 关联工作：Shiroko-NapCat「适配所有 QQ 版本」计划
 
-## 1. 背景：NapCat / Shiroko-NapCat 当前的接缝方案
+## 1. 背景：当前接缝方案
 
-- NapCat（v4.18.42 起）的 Packet 接缝基于 `napi2native` native addon，JS 端维护
+- Shiroko-NapCat（v4.18.42 起）的 Packet 接缝基于 `napi2native` native addon，JS 端维护
   版本静态表：`packages/napcat-core/external/napi2native.json`、`packet.json`、`appid.json`。
 - 表 key 形态：`napi2native.json` 用 `<fullQQVersion>-<arch>`（如 `3.2.36-55173-x64`），
   `packet.json` 同 key，但值为两倍 RVA；`appid.json` 用 `<fullQQVersion>` 或 `<fullQQVersion>-<arch>`。
@@ -94,9 +94,9 @@
 |---|---|---|
 | 原生 locator（Capstone）+ binding descriptor | 根因：QQ 内部函数槽位/对象偏移由原生程序从映像里算出 | 高（需 C++ 原生组件 + 控制通道 + runtime） |
 | 自动识别 + 缓存（imageSha256 / cacheHit / known-failure） | 版本未知时自动出表 + 缓存 + 失败记忆 | 中（JS：可按版本缓存 JSON；失败缓存可 JS 实现） |
-| 结构化错误（NERONET_BINDING_* / stage / operation / cleanup / ABI） | NapCat 现有报错是裸字符串 | 低（文案 + 类型） |
-| 状态机 / retry / status / guard / 诊断 | NapCat shell 已有日志与 WebUI，可映射 | 中 |
-| 版本确认列表 + versionHint | NapCat 可加「当前 QQ X 不在已确认适配版本」提示 | 低 |
+| 结构化错误（NERONET_BINDING_* / stage / operation / cleanup / ABI） | Shiroko-NapCat 现有报错是裸字符串 | 低（文案 + 类型） |
+| 状态机 / retry / status / guard / 诊断 | Shiroko-NapCat shell 已有日志与 WebUI，可映射 | 中 |
+| 版本确认列表 + versionHint | Shiroko-NapCat 可加「当前 QQ X 不在已确认适配版本」提示 | 低 |
 
 ## 4. 可落地的借鉴方案（分阶段）
 
@@ -107,11 +107,11 @@
 2. **未知版本结构化反馈**：把 `InitSendPacket` 的裸错改成带版本号 + 版本提示的错
    （「当前 QQ 是 X，不在已确认适配版本（…）里，这很可能就是原因。可以把 QQ 换成其中一个版本再试。」）。
 3. **绑定缓存**：按「QQ 版本 + 架构」把已识别成功的 hook 信息（send/recv + appid/qua）写入
-   用户数据目录缓存（如 `<data>/NapCat/binding-cache/<version>-<arch>.json`）；命中直接用。
+   用户数据目录缓存（如 `<data>/Shiroko-NapCat/binding-cache/<version>-<arch>.json`）；命中直接用。
 4. **失败缓存**：识别失败时记 `known-failure`（key: QQ 程序文件指纹），启动直接报上次原因，
    直到重新运行（或清除缓存）。
 5. **状态文本 / retry / status / guard**：把 参考方案 的状态文案、重试延迟、127.0.0.1:5100 风格
-   status 接入 NapCat shell/WebUI/日志。
+   status 接入 Shiroko-NapCat shell/WebUI/日志。
 
 ### Phase 2：识别能力增强
 

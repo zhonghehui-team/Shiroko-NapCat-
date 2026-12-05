@@ -7,7 +7,7 @@ let osName: string;
 try {
   osName = os.hostname();
 } catch {
-  osName = 'NapCat'; // + crypto.randomUUID().substring(0, 4);
+  osName = 'Shiroko-NapCat'; // + crypto.randomUUID().substring(0, 4);
 }
 
 const homeDir = os.homedir();

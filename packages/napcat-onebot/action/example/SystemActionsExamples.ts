@@ -33,7 +33,7 @@ export const SystemActionsExamples = {
   },
   GetVersionInfo: {
     payload: {},
-    response: { app_name: 'NapCatQQ', app_version: '1.0.0', protocol_version: 'v11' },
+    response: { app_name: 'Shiroko-NapCat', app_version: '1.0.0', protocol_version: 'v11' },
   },
   SetRestart: {
     payload: { delay: 0 },

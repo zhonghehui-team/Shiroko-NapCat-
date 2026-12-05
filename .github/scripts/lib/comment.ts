@@ -76,7 +76,7 @@ export function generateBuildingComment (prSha: string, targets: string[]): stri
     '',
     '<div align="center">',
     '',
-    '# 🔨 NapCat 构建中',
+    '# 🔨 Shiroko-NapCat 构建中',
     '',
     '![Building](https://img.shields.io/badge/状态-构建中-yellow?style=for-the-badge&logo=github-actions&logoColor=white)',
     '',
@@ -142,13 +142,13 @@ export function generateResultComment (
   let headerTitle: string;
   if (allSuccess) {
     statusBadge = '![Success](https://img.shields.io/badge/状态-构建成功-success?style=for-the-badge&logo=github-actions&logoColor=white)';
-    headerTitle = '# ✅ NapCat 构建成功';
+    headerTitle = '# ✅ Shiroko-NapCat 构建成功';
   } else if (anyCancelled && !anyFailure) {
     statusBadge = '![Cancelled](https://img.shields.io/badge/状态-已取消-lightgrey?style=for-the-badge&logo=github-actions&logoColor=white)';
-    headerTitle = '# ⚪ NapCat 构建已取消';
+    headerTitle = '# ⚪ Shiroko-NapCat 构建已取消';
   } else {
     statusBadge = '![Failed](https://img.shields.io/badge/状态-构建失败-critical?style=for-the-badge&logo=github-actions&logoColor=white)';
-    headerTitle = '# ❌ NapCat 构建失败';
+    headerTitle = '# ❌ Shiroko-NapCat 构建失败';
   }
 
   const downloadLink = (target: BuildTarget) => {

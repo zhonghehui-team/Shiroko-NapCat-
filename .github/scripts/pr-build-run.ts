@@ -129,7 +129,7 @@ function main (): void {
     process.exit(1);
   }
 
-  console.log(`🔨 Building NapCat.${target === 'framework' ? 'Framework' : 'Shell'}\n`);
+  console.log(`🔨 Building Shiroko-NapCat.${target === 'framework' ? 'Framework' : 'Shell'}\n`);
 
   const steps = [...getCommonSteps(), ...getTargetSteps(target)];
 

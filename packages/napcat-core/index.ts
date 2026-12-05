@@ -189,7 +189,7 @@ export class NapCatCore {
   }
 
   async initCore () {
-    this.NapCatDataPath = path.join(this.dataPath, 'NapCat');
+    this.NapCatDataPath = path.join(this.dataPath, 'Shiroko-NapCat');
     fs.mkdirSync(this.NapCatDataPath, { recursive: true });
     this.NapCatTempPath = path.join(this.NapCatDataPath, 'temp');
     // 创建临时目录
@@ -310,7 +310,7 @@ export async function genSessionConfig (
   selfUid: string,
   account_path: string
 ): Promise<WrapperSessionInitConfig> {
-  const downloadPath = path.join(account_path, 'NapCat', 'temp');
+  const downloadPath = path.join(account_path, 'Shiroko-NapCat', 'temp');
   fs.mkdirSync(downloadPath, { recursive: true });
   const platformMapping: Partial<Record<NodeJS.Platform, PlatformType>> = {
     win32: PlatformType.KWINDOWS,

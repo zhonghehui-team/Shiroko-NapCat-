@@ -4,13 +4,13 @@ import { NapCatGetConfigHandler, NapCatSetConfigHandler, NapCatGetUinConfigHandl
 
 const router: Router = Router();
 
-// router:获取 NapCat 配置（napcat.json 登录前配置）
+// router:获取 Shiroko-NapCat 配置（napcat.json 登录前配置）
 router.get('/GetConfig', NapCatGetConfigHandler);
-// router:设置 NapCat 配置（napcat.json 登录前配置）
+// router:设置 Shiroko-NapCat 配置（napcat.json 登录前配置）
 router.post('/SetConfig', NapCatSetConfigHandler);
-// router:获取 NapCat per-uin 配置（napcat_{uin}.json 登录后配置）
+// router:获取 Shiroko-NapCat per-uin 配置（napcat_{uin}.json 登录后配置）
 router.get('/GetUinConfig', NapCatGetUinConfigHandler);
-// router:设置 NapCat per-uin 配置（napcat_{uin}.json 登录后配置）
+// router:设置 Shiroko-NapCat per-uin 配置（napcat_{uin}.json 登录后配置）
 router.post('/SetUinConfig', NapCatSetUinConfigHandler);
 
 export { router as NapCatConfigRouter };
