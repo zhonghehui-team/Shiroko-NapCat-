@@ -7,7 +7,10 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      # Continuation releases use a -shiroko suffix so that importing the
+      # historical upstream tags does not trigger a release build for each one.
+      # Use workflow_dispatch for any other tag name.
+      - 'v*-shiroko*'
   workflow_dispatch:
     inputs:
       version:

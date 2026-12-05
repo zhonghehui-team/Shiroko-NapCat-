@@ -61,9 +61,9 @@ pnpm lint
 
 ## 发布
 
-推送形如 `vX.Y.Z` 或 `vX.Y.Z-shiroko.N` 的 tag 会触发 `.github/workflows/release.yml`，
-自动构建并发布 `NapCat.Shell.zip` 与 `NapCat.Framework.zip`。也可以在 Actions 中手动
-运行 `Release` 工作流并填写版本号。
+推送形如 `vX.Y.Z-shiroko.N` 的 tag 会触发 `.github/workflows/release.yml`，
+自动构建并发布 `NapCat.Shell.zip` 与 `NapCat.Framework.zip`。其他 tag 名称或手动发布
+可以在 Actions 中运行 `Release` 工作流并填写版本号。
 
 发布资产名称保持与上游一致，旧版 WebUI 的在线更新功能因此可以继续工作。
 
