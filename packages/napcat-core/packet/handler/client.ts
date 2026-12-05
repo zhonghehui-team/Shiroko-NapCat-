@@ -209,7 +209,21 @@ export class NativePacketHandler {
       const send = typedOffset[version_arch]?.send;
       const recv = typedOffset[version_arch]?.recv;
       if (!send || !recv) {
-        this.logger.logWarn(`NativePacketClient: 未找到对应版本的偏移数据: ${version_arch}`);
+        const arch = process.arch;
+        const supported = Object.keys(typedOffset)
+          .filter((k) => k.endsWith(`-${arch}`))
+          .sort((a, b) => {
+            const pa = a.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
+            const pb = b.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+              const da = pa[i] ?? 0;
+              const db = pb[i] ?? 0;
+              if (da !== db) return da - db;
+            }
+            return 0;
+          });
+        const latest = supported[supported.length - 1] ?? 'unknown';
+        this.logger.logWarn(`NativePacketClient: 未找到对应版本的偏移数据: ${version_arch}。最新已支持：${latest}（共 ${supported.length} 个 ${arch} 版本）`);
         return false;
       }
       const platform = process.platform + '.' + process.arch;

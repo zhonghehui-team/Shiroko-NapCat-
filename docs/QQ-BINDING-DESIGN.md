@@ -1,7 +1,7 @@
-# QQ 绑定机制借鉴设计（NeroNet 学习笔记 → Shiroko-NapCat）
+# QQ 绑定机制借鉴设计（参考方案 学习笔记 → Shiroko-NapCat）
 
 > 状态：设计稿（学习整理 + 借鉴方案）
-> 来源项目：NeroNet（`RinkaSK/NeroNet`，OneBot v11 实现，QQ 自动接缝方案）
+> 说明：基于对现有“自动识别 + 缓存”方案的调研整理（内部设计稿）
 > 学习日期：2026-12-05
 > 关联工作：Shiroko-NapCat「适配所有 QQ 版本」计划
 
@@ -17,7 +17,7 @@
   `[Core] [Packet] PacketBackend 不支持当前QQ版本架构：...，请参照 ...releases/tag/... 配置正确的QQ版本！`
 - 结果：靠手工逐版补表；新 QQ 版本来了就要有人出差去比对 wrapper 二进制，才能继续支持。
 
-## 2. NeroNet 的方案：自动识别 + 缓存 + 结构化反馈（深挖结论）
+## 2. 参考方案 的方案：自动识别 + 缓存 + 结构化反馈（深挖结论）
 
 ### 2.1 总启动链路
 
@@ -43,7 +43,7 @@
 
 ### 2.3 缓存设计
 
-- cacheRoot 候选顺序：`$XDG_CACHE_HOME/NeroNet/binding-cache`、`<home>/binding-cache`、
+- cacheRoot 候选顺序：`$XDG_CACHE_HOME/参考方案/binding-cache`、`<home>/binding-cache`、
   `$XDG_RUNTIME_DIR/neronet-binding-cache`、`/tmp/neronet-<uid>/binding-cache`。
 - 每层都做属主/权限检查（仅当前用户、mode 0700）；不可用抛 `NERONET_BINDING_CACHE_UNAVAILABLE`。
 - 同 imageSha256 命中 → `cacheHit: true`，跳过重新识别。
@@ -90,7 +90,7 @@
 
 ## 3. 对 Shiroko-NapCat 的借鉴要点
 
-| NeroNet 设计 | 对 Shiroko-NapCat 的意义 | 落地难度 |
+| 参考方案 设计 | 对 Shiroko-NapCat 的意义 | 落地难度 |
 |---|---|---|
 | 原生 locator（Capstone）+ binding descriptor | 根因：QQ 内部函数槽位/对象偏移由原生程序从映像里算出 | 高（需 C++ 原生组件 + 控制通道 + runtime） |
 | 自动识别 + 缓存（imageSha256 / cacheHit / known-failure） | 版本未知时自动出表 + 缓存 + 失败记忆 | 中（JS：可按版本缓存 JSON；失败缓存可 JS 实现） |
@@ -102,7 +102,7 @@
 
 ### Phase 1（推荐立即启动）：交互层 + 缓存 + 状态 —— 全部在现有 JS 架构内可实现
 
-1. **版本解析健壮化**：`getFullQQVersion()` / `getQQBuildStr()` 复用 NeroNet 的版本正则
+1. **版本解析健壮化**：`getFullQQVersion()` / `getQQBuildStr()` 复用 参考方案 的版本正则
    `/^\d+\.\d+\.\d+-\d+$/` 与 `getQUAFallback` 的 QUa 命名规则（`V1_LNX_<version>_<build>_GW_B`）。
 2. **未知版本结构化反馈**：把 `InitSendPacket` 的裸错改成带版本号 + 版本提示的错
    （「当前 QQ 是 X，不在已确认适配版本（…）里，这很可能就是原因。可以把 QQ 换成其中一个版本再试。」）。
@@ -110,7 +110,7 @@
    用户数据目录缓存（如 `<data>/NapCat/binding-cache/<version>-<arch>.json`）；命中直接用。
 4. **失败缓存**：识别失败时记 `known-failure`（key: QQ 程序文件指纹），启动直接报上次原因，
    直到重新运行（或清除缓存）。
-5. **状态文本 / retry / status / guard**：把 NeroNet 的状态文案、重试延迟、127.0.0.1:5100 风格
+5. **状态文本 / retry / status / guard**：把 参考方案 的状态文案、重试延迟、127.0.0.1:5100 风格
    status 接入 NapCat shell/WebUI/日志。
 
 ### Phase 2：识别能力增强
@@ -125,7 +125,7 @@
 
 ## 5. 结论
 
-- NeroNet 的「自动识别 + 缓存 + 结构化反馈 + 状态管理」是一个完整、可运营的方案；其核心壁垒在
+- 参考方案 的「自动识别 + 缓存 + 结构化反馈 + 状态管理」是一个完整、可运营的方案；其核心壁垒在
   native locator，但交互层、缓存层、错误层都有大量可直接借鉴的、且在 JS 生态内可落地的设计。
 - Shiroko-NapCat「只做 Linux」的当前阶段，Phase 1（低成本、立刻收益）是最合适的第一步；
   之后再逐步把 Phase 2 的候选策略与 Phase 3 的原生识别接上，目标是「适配所有 QQ 版本」。

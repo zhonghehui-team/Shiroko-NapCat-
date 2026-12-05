@@ -1,8 +1,6 @@
-import * as os from 'os';
 import offset from '@/napcat-core/external/napi2native.json';
 import { InstanceContext, NapCatCore } from '@/napcat-core/index';
 import { PacketClientSession } from '@/napcat-core/packet/clientSession';
-import { napCatVersion } from 'napcat-common/src/version';
 import { LogWrapper } from '../helper/log';
 
 interface OffsetType {
@@ -59,10 +57,24 @@ export class NTQQPacketApi {
 
   async InitSendPacket (qqVer: string) {
     this.qqVersion = qqVer;
-    const table = typedOffset[qqVer + '-' + os.arch()];
+    const arch = process.arch;
+    const key = `${qqVer}-${arch}`;
+    const table = typedOffset[key];
     if (!table) {
-      const err = `[Core] [Packet] PacketBackend 不支持当前QQ版本架构：${qqVer}-${os.arch()}，
-            请参照 https://github.com/zhonghehui-team/Shiroko-NapCat-/releases/tag/v${napCatVersion} 配置正确的QQ版本！`;
+      const supported = Object.keys(typedOffset)
+        .filter((k) => k.endsWith(`-${arch}`))
+        .sort((a, b) => {
+          const pa = a.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
+          const pb = b.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
+          for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+            const da = pa[i] ?? 0;
+            const db = pb[i] ?? 0;
+            if (da !== db) return da - db;
+          }
+          return 0;
+        });
+      const latest = supported[supported.length - 1] ?? 'unknown';
+      const err = `[Core] [Packet] 当前 QQ 版本/架构暂未适配：${key}。已支持的 ${arch} 版本（${supported.length}）：${supported.join(', ') || '无'}。最新已支持：${latest}。请安装已支持的 QQ 版本，或更新到最新 Shiroko-NapCat 发布版。`;
       this.logger.logError(err);
       this.errStack.push(err);
       return false;
