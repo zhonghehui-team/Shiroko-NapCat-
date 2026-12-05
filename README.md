@@ -1,87 +1,91 @@
-<img src="https://napneko.github.io/assets/newnewlogo.png" width = "305" height = "411" alt="NapCat" align=right />
 <div align="center">
 
-# NapCat
+# Shiroko-NapCat
 
-_Modern protocol-side framework implemented based on NTQQ._
+_Modern OneBot 11 protocol-side framework, continuing NapCat._
 
-> 云起兮风生，心向远方兮路未曾至.
+社区续作 · Community continuation of [NapCatQQ](https://github.com/NapNeko/NapCatQQ)
 
 </div>
 
 ---
 
-## New Framework ?
+## 项目状态
 
-可以试试更新更好用的 [SnowLuma](https://github.com/SnowLuma/SnowLuma) 作为NapCat Gui替代品。
+- 基于 NapCat 最后一份完整源码 **v4.18.42**（2026-10-30，commit `98d781d1`）继续维护。
+- 短期目标：保持 OneBot 11、现有 HTTP / WebSocket / WebUI 接口与配置格式兼容，修复问题、补齐构建与发布流程。
+- 中期目标：跟进 NTQQ 客户端更新，维护加载器、协议字段与平台适配。
+- 本项目为社区续作，**非官方**，与 NapNeko / 腾讯无隶属关系。
 
-## Welcome
+> 仅用于学习、研究与个人自动化。请遵守当地法律法规及腾讯服务条款，自行承担使用风险。
 
-- NapCatQQ is a modern implementation of the Bot protocol based on NTQQ.
-  - NapCatQQ 是现代化的基于 NTQQ 的 Bot 协议端实现
+## 来源与授权
 
-## Feature
+| 项目 | 说明 |
+|:-:|:--|
+| 上游 | [NapNeko/NapCatQQ](https://github.com/NapNeko/NapCatQQ) |
+| 原始版权 | Copyright © 2024 Mlikiowa |
+| 基线版本 | v4.18.42 / `98d781d19815d1625b24d717ce280ecf0a4f6d0c` |
+| 授权 | 在原始作者许可下继续维护，详见 [NOTICE.md](NOTICE.md) |
 
-- **Easy to Use**
-  - 作为初学者能够轻松使用.
-- **Quick and Efficient**
-  - 在低内存操作系统长时运行.
-- **Rich API Interface**
-  - 完整实现了大部分标准接口.
-- **Stable and Reliable**
-  - 持续稳定的开发与维护.
+原始 `LICENSE` 完整保留在仓库根目录。`NapCat` 名称、Logo 及相关社区资产归其原始权利人所有。
 
-## Quick Start
+## 快速开始
 
-可前往 [Release](https://github.com/NapNeko/NapCatQQ/releases/) 页面下载最新版本
+当前版本仍沿用 NapCat 的使用方式：
 
-**首次使用**请务必查看如下文档看使用教程
+1. 安装并登录 NTQQ。
+2. 使用本仓库构建的 Shell / Framework 加载 NapCat。
+3. 通过 WebUI 配置 OneBot 11 网络（HTTP / WebSocket）。
 
-> 项目非盈利，涉及 对接问题/基础问题/下层框架问题 请自行搜索解决，本项目社区不提供此类解答。
+构建产物与使用说明会随后续版本更新。历史版本结构与文档可参考上游快照。
 
-## Link
+```bash
+# 安装依赖
+pnpm install
 
-| Docs | [![Github.IO](https://img.shields.io/badge/docs%20on-Github.IO-orange)](https://napneko.github.io/) | [![Cloudflare.Worker](https://img.shields.io/badge/docs%20on-Cloudflare.Worker-black)](https://doc.napneko.icu/) | [![Cloudflare.HKServer](https://img.shields.io/badge/docs%20on-Cloudflare.HKServer-informational)](https://napcat.napneko.icu/) |
-|:-:|:-:|:-:|:-:|
+# 构建 Shell
+pnpm build:shell
 
-| Docs | [![Cloudflare.Pages](https://img.shields.io/badge/docs%20on-Cloudflare.Pages-blue)](https://napneko.pages.dev/) | [![Server.Other](https://img.shields.io/badge/docs%20on-Server.Other-green)](https://napcat.top/) | [![NapCat.Top](https://img.shields.io/badge/docs%20on-NapCat.Top-red)](https://napcat.top/) |
-|:-:|:-:|:-:|:-:|
+# 构建 Framework
+pnpm build:framework
 
-| QQ Group | [![NapCat Family Group 4](https://img.shields.io/badge/NapCat%20Family%20Group%204-Join-blue)](https://qm.qq.com/q/E4nfkGD6oK) | [![NapCat Family Group 3](https://img.shields.io/badge/NapCat%20Family%20Group%203-Join-blue)](https://qm.qq.com/q/XyiyGPqa42) | [![NapCat Family Group 2](https://img.shields.io/badge/NapCat%20Family%20Group%202-Join-blue)](https://qm.qq.com/q/gq18RH7o7S) | [![NapCat Family Group 1](https://img.shields.io/badge/NapCat%20Family%20Group%201-Join-blue)](https://qm.qq.com/q/VwpnklcXqo) |
-|:-:|:-:|:-:|:-:|:-:|
+# 构建 WebUI
+pnpm build:webui
 
-| Telegram | [![Telegram](https://img.shields.io/badge/Telegram-napcatqq-blue)](https://t.me/napcatqq) |
-|:-:|:-:|
+# 类型检查 / 测试 / Lint
+pnpm typecheck
+pnpm test
+pnpm lint
+```
 
-| DeepWiki | [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/NapNeko/NapCatQQ) |
-|:-:|:-:|
+## 仓库结构
 
-> QQ群因为特殊原因需要入群密钥，请在webui关于页面获取，仅最新的100个版本以内有效。
+```
+packages/
+  napcat-core/          # 核心
+  napcat-onebot/        # OneBot 11 实现
+  napcat-protocol/      # 协议层
+  napcat-shell/         # Shell 入口
+  napcat-framework/     # Framework 入口
+  napcat-webui-*/       # WebUI 前后端
+  napcat-native/        # 原生模块
+  napcat-napi-loader/   # N-API 加载器
+  ...
+```
 
-社区相关日后会进一步加强审核，并严格限制一定时间的入群人数，请具备一定编程基础和问题解决能力再申请入群。
+## 参与贡献
 
-[困困猫猫的高中](https://qm.qq.com/q/14aUVclRUA)
+- 提交前请先开 Issue 说明问题或方案，避免大改动直接 PR。
+- 保持与现有代码风格、目录结构和 API 兼容性一致。
+- 不要提交账号凭证、Cookie、日志中的隐私数据或任何未授权的第三方代码。
+- 新增依赖请确认许可证兼容。
 
-## Thanks
+## 致谢
 
-- [Lagrange](https://github.com/LagrangeDev/Lagrange.Core) 对本项目的大力支持 参考部分代码 已获授权
-
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) 是完美适配本项目的LLM Bot框架 在此推荐一下
-
-- [MaiBot](https://github.com/MaiM-with-u/MaiBot) 一只赛博群友 麦麦 Bot框架 在此推荐一下
-
-- [qq-chat-exporter](https://github.com/shuakami/qq-chat-exporter/) 基于NapCat的消息导出工具 在此推荐一下
-
-- 不过最最重要的 还是需要感谢屏幕前的你哦~
-
----
-
-## License
-
-本项目采用 混合协议 开源，因此使用本项目时，你需要注意以下几点：
-
-1. 第三方库代码或修改部分遵循其原始开源许可.
-2. 本项目获取部分项目授权而不受部分约束
-2. 项目其余逻辑代码采用[本仓库开源许可](./LICENSE).
-
-**本仓库仅用于提高易用性，实现消息推送类功能，此外，禁止任何项目未经仓库主作者授权基于 NapCat 代码开发。使用请遵守当地法律法规，由此造成的问题由使用者和提供违规使用教程者负责。**
+- [NapCatQQ](https://github.com/NapNeko/NapCatQQ) 原作者 Mlikiowa 及所有贡献者
+- [Lagrange.Core](https://github.com/LagrangeDev/Lagrange.Core)
+- [AstrBot](https://github.com/AstrBotDevs/AstrBot)
+- [MaiBot](https://github.com/MaiM-with-u/MaiBot)
+- [qq-chat-exporter](https://github.com/shuakami/qq-chat-exporter/)
+- 以及屏幕前的你
