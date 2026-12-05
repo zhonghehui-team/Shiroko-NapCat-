@@ -24,8 +24,8 @@ export interface MenuItem {
 }
 
 export const siteConfig = {
-  name: 'NapCat',
-  description: 'NapCat WebUI.',
+  name: 'Shiroko-NapCat',
+  description: 'Shiroko-NapCat WebUI.',
   navItems: [
     {
       label: '基础信息',

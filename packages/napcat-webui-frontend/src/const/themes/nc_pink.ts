@@ -252,5 +252,5 @@ export default {
   theme,
   author: 'NapCat',
   name: 'nc_pink',
-  description: 'NapCat Pink Theme',
+  description: 'Shiroko-NapCat Pink Theme',
 } satisfies ThemeInfo;

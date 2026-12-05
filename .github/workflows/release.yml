@@ -128,6 +128,13 @@ jobs:
         with:
           path: ./artifacts
 
+      - name: Ensure local tag exists
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          if ! git rev-parse "refs/tags/$VERSION" >/dev/null 2>&1; then
+            git tag "$VERSION"
+          fi
+
       - name: Package zips
         run: |
           set -euo pipefail

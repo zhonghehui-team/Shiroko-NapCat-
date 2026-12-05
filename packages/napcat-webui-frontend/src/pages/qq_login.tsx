@@ -356,7 +356,7 @@ export default function QQLoginPage () {
 
   return (
     <>
-      <title>QQ登录 - NapCat WebUI</title>
+      <title>QQ登录 - Shiroko-NapCat WebUI</title>
       <PureLayout>
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
