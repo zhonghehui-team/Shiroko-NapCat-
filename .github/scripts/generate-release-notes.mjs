@@ -45,15 +45,24 @@ if (git('rev-parse', '--is-shallow-repository') === 'true') {
 }
 
 const currentRef = `refs/tags/${currentVersion.tag}`;
+const repositoryUrl = `https://github.com/${repository}`;
 const previousVersion = git('tag', '--merged', currentRef)
   .split('\n')
   .map(parseVersion)
   .filter(version => version && compareVersions(version, currentVersion) < 0)
   .sort((left, right) => compareVersions(right, left))[0];
-if (!previousVersion) throw new Error(`No preceding version tag is reachable from ${currentVersion.tag}`);
 
-const commits = git('log', '--reverse', '--format=%H%x09%s', `refs/tags/${previousVersion.tag}..${currentRef}`);
-const repositoryUrl = `https://github.com/${repository}`;
+// The first release of the continuation may not have any earlier tag on the
+// remote yet; fall back to the recent history instead of failing the release.
+let commits;
+let compareLine;
+if (previousVersion) {
+  commits = git('log', '--reverse', '--format=%H%x09%s', `refs/tags/${previousVersion.tag}..${currentRef}`);
+  compareLine = `[完整变更](${repositoryUrl}/compare/${previousVersion.tag}...${currentVersion.tag})`;
+} else {
+  commits = git('log', '--reverse', '--max-count=50', '--format=%H%x09%s', currentRef);
+  compareLine = `[提交历史](${repositoryUrl}/commits/${currentVersion.tag})`;
+}
 const changes = commits.split('\n').filter(Boolean).map(commit => {
   const separator = commit.indexOf('\t');
   const hash = commit.slice(0, separator);
@@ -70,8 +79,8 @@ const notes = [
   ...changes,
   ...(changes.length ? [] : ['此标签范围内没有新增提交。']),
   '',
-  `[完整变更](${repositoryUrl}/compare/${previousVersion.tag}...${currentVersion.tag})`,
+  compareLine,
   '',
 ].join('\n');
 writeFileSync(outputFile, notes, 'utf8');
-console.log(`Generated release notes: ${previousVersion.tag}...${currentVersion.tag}`);
+console.log(`Generated release notes: ${previousVersion ? previousVersion.tag + '...' : ''}${currentVersion.tag}`);
