@@ -4,14 +4,9 @@ import fs from 'fs';
 import { constants } from 'node:os';
 import offset from '@/napcat-core/external/packet.json';
 import { LogWrapper } from '../../helper/log';
-interface OffsetType {
-  [key: string]: {
-    recv: string;
-    send: string;
-  };
-}
+import { formatOffsetMissingMessage, OffsetTable, resolveOffsetEntry } from '@/napcat-core/packet/utils/offset';
 
-const typedOffset: OffsetType = offset;
+const typedOffset: OffsetTable = offset as OffsetTable;
 // 0 send 1 recv
 export interface NativePacketExportType {
   initHook?: (send: string, recv: string, callback: (type: PacketType, uin: string, cmd: string, seq: number, hex_data: string) => void, o3_hook: boolean) => string;
@@ -200,31 +195,21 @@ export class NativePacketHandler {
   }
 
   async init (version: string, o3HookMode: boolean = false): Promise<boolean> {
-    const version_arch = version + '-' + process.arch;
     try {
       if (!this.loaded) {
         this.logger.logWarn('NativePacketClient 未成功加载，无法初始化');
         return false;
       }
-      const send = typedOffset[version_arch]?.send;
-      const recv = typedOffset[version_arch]?.recv;
+      const arch = process.arch;
+      const resolved = resolveOffsetEntry(typedOffset, version, arch);
+      const send = resolved.entry?.send;
+      const recv = resolved.entry?.recv;
       if (!send || !recv) {
-        const arch = process.arch;
-        const supported = Object.keys(typedOffset)
-          .filter((k) => k.endsWith(`-${arch}`))
-          .sort((a, b) => {
-            const pa = a.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
-            const pb = b.slice(0, -(`-${arch}`).length).split(/[.-]/).map(Number);
-            for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-              const da = pa[i] ?? 0;
-              const db = pb[i] ?? 0;
-              if (da !== db) return da - db;
-            }
-            return 0;
-          });
-        const latest = supported[supported.length - 1] ?? 'unknown';
-        this.logger.logWarn(`NativePacketClient: 未找到对应版本的偏移数据: ${version_arch}。最新已支持：${latest}（共 ${supported.length} 个 ${arch} 版本）`);
+        this.logger.logWarn(formatOffsetMissingMessage('NativePacketClient', resolved.key, arch, resolved.supported, resolved.latest));
         return false;
+      }
+      if (resolved.source === 'override') {
+        this.logger.log(`[PacketHandler] 使用外部偏移表: ${resolved.key}`);
       }
       const platform = process.platform + '.' + process.arch;
       if (!this.supportedPlatforms.includes(platform)) {
