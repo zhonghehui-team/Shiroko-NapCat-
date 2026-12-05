@@ -61,9 +61,9 @@ const changes = commits.split('\n').filter(Boolean).map(commit => {
   return `- ${subject} ([${hash.slice(0, 8)}](${repositoryUrl}/commit/${hash}))`;
 });
 const notes = [
-  `# NapCat ${currentVersion.tag}`,
+  `# Shiroko-NapCat ${currentVersion.tag}`,
   '',
-  '[使用文档](https://napneko.github.io/) · [Shell 安装与兼容说明](https://napneko.github.io/guide/boot/Shell)',
+  '[使用文档](https://github.com/zhonghehui-team/Shiroko-NapCat-#readme) · [Shell 安装与兼容说明](https://github.com/zhonghehui-team/Shiroko-NapCat-#readme)',
   '',
   '## 更新',
   '',

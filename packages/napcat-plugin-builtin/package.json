@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.mjs",
   "description": "NapCat 内置插件",
-  "author": "NapNeko",
+  "author": "Shiroko-NapCat contributors",
   "dependencies": {
     "napcat-types": "0.0.16"
   },

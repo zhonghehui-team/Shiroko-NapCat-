@@ -8,7 +8,7 @@ import { pipeline } from 'stream/promises';
 import { fileURLToPath } from 'url';
 import { LogWrapper } from '@/napcat-core/helper/log';
 
-const downloadOri = 'https://github.com/NapNeko/ffmpeg-build/releases/download/v1.0.0/ffmpeg-7.1.1-win64.zip';
+const downloadOri = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip';
 const urls = [
   'https://j.1win.ggff.net/' + downloadOri,
   'https://git.yylx.win/' + downloadOri,

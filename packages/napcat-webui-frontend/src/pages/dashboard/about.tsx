@@ -191,13 +191,13 @@ export default function AboutPage () {
   ];
 
   const links = [
-    { icon: <BsGithub />, name: 'GitHub', href: 'https://github.com/NapNeko/NapCatQQ' },
+    { icon: <BsGithub />, name: 'GitHub', href: 'https://github.com/zhonghehui-team/Shiroko-NapCat-' },
     { icon: <BsTelegram />, name: 'Telegram', href: 'https://t.me/napcatqq' },
     { icon: <BsTencentQq />, name: '交流群 欢乐一家亲', href: 'https://qm.qq.com/q/VwpnklcXqo' },
     { icon: <BsTencentQq />, name: '交流群 皇亲国戚', href: 'https://qm.qq.com/q/gq18RH7o7S' },
     { icon: <BsTencentQq />, name: '交流群 相亲相爱一家人', href: 'https://qm.qq.com/q/XyiyGPqa42' },
     { icon: <BsTencentQq />, name: '交流群 开心家族', href: 'https://qm.qq.com/q/E4nfkGD6oK' },
-    { icon: <IoDocument />, name: '文档', href: 'https://napcat.napneko.icu/' },
+    { icon: <IoDocument />, name: '文档', href: 'https://github.com/zhonghehui-team/Shiroko-NapCat-#readme' },
   ];
 
   const cardStyle = 'bg-default/40 backdrop-blur-lg border-none shadow-none';
