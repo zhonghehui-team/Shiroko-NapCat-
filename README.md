@@ -59,15 +59,24 @@ pnpm lint
 
 ## Linux 一键部署
 
+在目标 Linux 设备上直接执行：
+
 ```bash
-# 安装最新版 Shell
-sudo bash scripts/install.sh
+curl -fsSL https://raw.githubusercontent.com/zhonghehui-team/Shiroko-NapCat-/main/scripts/install.sh -o install.sh
+sudo bash install.sh
+```
 
-# 指定版本 / Framework 模式
-sudo bash scripts/install.sh --mode framework --version v4.18.42-shiroko.1
+常用参数：
 
-# 自定义安装目录，不创建 systemd 服务
-sudo bash scripts/install.sh --install-dir /srv/shiroko-napcat --no-service
+```bash
+# 安装指定版本
+sudo bash install.sh --version v5.0.0-shiroko.1
+
+# Framework 模式
+sudo bash install.sh --mode framework
+
+# 自定义安装目录 / 不创建 systemd 服务
+sudo bash install.sh --install-dir /srv/shiroko-napcat --no-service
 ```
 
 脚本会自动下载对应 Release、保留现有 `config/` 与 `logs/`，并生成默认 `config/napcat.json` 与 systemd 服务。
