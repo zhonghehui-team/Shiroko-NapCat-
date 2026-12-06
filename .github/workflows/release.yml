@@ -143,7 +143,8 @@ jobs:
           set -euo pipefail
           for name in Shiroko-NapCat.Framework Shiroko-NapCat.Shell; do
             if [ -d "artifacts/$name" ]; then
-              (cd "artifacts/$name" && zip -qr "../../$name.zip" .)
+              asset_name="${name/Shiroko-NapCat./NapCat.}.zip"
+              (cd "artifacts/$name" && zip -qr "../../$asset_name" .)
             fi
           done
           ls -lh ./*.zip

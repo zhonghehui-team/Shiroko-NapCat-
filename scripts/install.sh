@@ -113,23 +113,58 @@ cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
 api_base="https://api.github.com/repos/${REPO}/releases"
-if [[ "$VERSION" == "latest" ]]; then
-  release_url="${api_base}/latest"
-else
-  release_url="${api_base}/tags/${VERSION}"
-fi
+release_json="${TMP_DIR}/release.json"
 
 log "检测环境: os=$(uname -s) arch=${ARCH_LABEL} mode=${MODE}"
 log "安装目录: ${INSTALL_DIR}"
 log "QQ 目录: ${QQ_DIR}"
-log "获取发布信息: ${release_url}"
 
-release_json="${TMP_DIR}/release.json"
-http_code="$(curl -sSL -w '%{http_code}' -o "$release_json" "$release_url")" || true
-if [[ "$http_code" != "200" ]]; then
-  err "获取 release 失败 (HTTP ${http_code})"
-  err "你也可以手动指定版本：--version v4.18.42-shiroko.1"
-  exit 1
+if [[ "$VERSION" == "latest" ]]; then
+  log "获取最新发布信息..."
+  http_code="$(curl -sSL -w '%{http_code}' -o "$release_json" "${api_base}/latest")" || true
+  if [[ "$http_code" != "200" ]]; then
+    # /releases/latest 不包含 prerelease，回退到 releases 列表
+    releases_json="${TMP_DIR}/releases.json"
+    http_code="$(curl -sSL -w '%{http_code}' -o "$releases_json" "${api_base}?per_page=20")" || true
+    if [[ "$http_code" != "200" ]]; then
+      err "获取 release 列表失败 (HTTP ${http_code})"
+      err "你也可以手动指定版本：--version v5.0.0-shiroko.1"
+      exit 1
+    fi
+    if need_cmd python3; then
+      python3 - "$releases_json" "$release_json" <<'PY'
+import json,sys
+releases = json.load(open(sys.argv[1]))
+pick = None
+for r in releases:
+    if r.get('draft'):
+        continue
+    if r.get('assets'):
+        pick = r
+        break
+    if pick is None:
+        pick = r
+if not pick:
+    sys.exit(2)
+open(sys.argv[2], 'w').write(json.dumps(pick))
+PY
+    else
+      # 无 python3 时的简单兜底：取第一个 tag_name
+      TAG_NAME="$(grep -o '"tag_name"[[:space:]]*:[[:space:]]*"[^"]*"' "$releases_json" | head -1 | sed 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/')"
+      [[ -n "$TAG_NAME" ]] || die "无法从 release 列表解析版本"
+      http_code="$(curl -sSL -w '%{http_code}' -o "$release_json" "${api_base}/tags/${TAG_NAME}")" || true
+      [[ "$http_code" == "200" ]] || die "获取 release 失败 (HTTP ${http_code})"
+    fi
+  fi
+else
+  release_url="${api_base}/tags/${VERSION}"
+  log "获取发布信息: ${release_url}"
+  http_code="$(curl -sSL -w '%{http_code}' -o "$release_json" "$release_url")" || true
+  if [[ "$http_code" != "200" ]]; then
+    err "获取 release 失败 (HTTP ${http_code})"
+    err "你也可以手动指定版本：--version v5.0.0-shiroko.1"
+    exit 1
+  fi
 fi
 
 if need_cmd python3; then
@@ -146,11 +181,33 @@ else
   ASSET_NAME="NapCat.Framework.zip"
 fi
 
-DOWNLOAD_URL="https://github.com/${REPO}/releases/download/${TAG_NAME}/${ASSET_NAME}"
+# 优先使用 release 中的 browser_download_url
+DOWNLOAD_URL=""
+if need_cmd python3; then
+  DOWNLOAD_URL="$(python3 - "$release_json" "$ASSET_NAME" <<'PY'
+import json,sys
+data=json.load(open(sys.argv[1]))
+name=sys.argv[2]
+for a in data.get('assets',[]):
+    if a.get('name') == name:
+        print(a.get('browser_download_url',''))
+        break
+PY
+)"
+fi
+if [[ -z "$DOWNLOAD_URL" ]]; then
+  DOWNLOAD_URL="https://github.com/${REPO}/releases/download/${TAG_NAME}/${ASSET_NAME}"
+fi
+
 ZIP_PATH="${TMP_DIR}/${ASSET_NAME}"
 
 log "下载: ${DOWNLOAD_URL}"
-curl -fL --retry 3 --retry-delay 2 -o "$ZIP_PATH" "$DOWNLOAD_URL"
+http_code="$(curl -fL --retry 3 --retry-delay 2 -w '%{http_code}' -o "$ZIP_PATH" "$DOWNLOAD_URL")" || true
+if [[ "$http_code" != "200" ]]; then
+  err "下载失败 (HTTP ${http_code}): ${DOWNLOAD_URL}"
+  err "请确认该 Release 已包含 ${ASSET_NAME}，或手动指定可用版本：--version v4.18.42-shiroko.1"
+  exit 1
+fi
 ok "下载完成: ${ASSET_NAME}"
 
 if [[ -d "$INSTALL_DIR" && "$FORCE" != "1" ]]; then
