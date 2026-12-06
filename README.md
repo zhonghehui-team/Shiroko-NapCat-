@@ -57,6 +57,21 @@ pnpm test
 pnpm lint
 ```
 
+## Linux 一键部署
+
+```bash
+# 安装最新版 Shell
+sudo bash scripts/install.sh
+
+# 指定版本 / Framework 模式
+sudo bash scripts/install.sh --mode framework --version v4.18.42-shiroko.1
+
+# 自定义安装目录，不创建 systemd 服务
+sudo bash scripts/install.sh --install-dir /srv/shiroko-napcat --no-service
+```
+
+脚本会自动下载对应 Release、保留现有 `config/` 与 `logs/`，并生成默认 `config/napcat.json` 与 systemd 服务。
+
 ## 发布
 
 推送形如 `vX.Y.Z-shiroko.N` 的 tag 会触发 `.github/workflows/release.yml`，
