@@ -16,5 +16,7 @@ interface NapCatConfig {
   packetServer: string;
   o3HookMode: number;
   autoTimeSync: boolean;
+  sendMessageDelayMs?: number;
+  sendMessageRandomDelayMs?: number;
   bypass?: BypassOptions;
 }

@@ -1,3 +1,4 @@
+import { Input } from '@heroui/input';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -12,6 +13,8 @@ interface CoreFormData {
   fileLog: boolean;
   consoleLog: boolean;
   autoTimeSync: boolean;
+  sendMessageDelayMs: number;
+  sendMessageRandomDelayMs: number;
 }
 
 const CoreConfigCard = () => {
@@ -30,6 +33,8 @@ const CoreConfigCard = () => {
       setValue('fileLog', config.fileLog ?? false);
       setValue('consoleLog', config.consoleLog ?? true);
       setValue('autoTimeSync', config.autoTimeSync ?? true);
+      setValue('sendMessageDelayMs', config.sendMessageDelayMs ?? 0);
+      setValue('sendMessageRandomDelayMs', config.sendMessageRandomDelayMs ?? 0);
       if (showTip) toast.success('刷新成功');
     } catch (error) {
       const msg = (error as Error).message;
@@ -103,6 +108,34 @@ const CoreConfigCard = () => {
               {...field}
               label='控制台日志'
               description='是否在终端标准输出显示日志'
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name='sendMessageDelayMs'
+          render={({ field }) => (
+            <Input
+              {...field}
+              type='number'
+              label='发送延迟 (ms)'
+              description='每次发送消息前的固定延迟，0 为关闭'
+              value={String(field.value ?? 0)}
+              onChange={(e) => field.onChange(Number(e.target.value || 0))}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name='sendMessageRandomDelayMs'
+          render={({ field }) => (
+            <Input
+              {...field}
+              type='number'
+              label='发送随机延迟 (ms)'
+              description='在固定延迟基础上额外随机增加的最大毫秒数'
+              value={String(field.value ?? 0)}
+              onChange={(e) => field.onChange(Number(e.target.value || 0))}
             />
           )}
         />
