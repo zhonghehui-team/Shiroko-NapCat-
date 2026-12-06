@@ -249,6 +249,13 @@ export class NTQQMsgApi {
         await this.PrepareTempChat(peer.peerUid, peer.guildId, member.nick);
       }
     }
+
+    const baseDelay = Number(this.core.configLoader.configData?.sendMessageDelayMs ?? 0);
+    const randomDelay = Number(this.core.configLoader.configData?.sendMessageRandomDelayMs ?? 0);
+    const delayMs = Math.max(0, baseDelay) + (randomDelay > 0 ? Math.floor(Math.random() * (randomDelay + 1)) : 0);
+    if (delayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
     const msgId = await this.generateMsgUniqueId(peer.chatType);
     peer.guildId = msgId;
     const [, msgList] = await this.core.eventWrapper.callNormalEventV2(

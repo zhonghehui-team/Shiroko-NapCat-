@@ -26,6 +26,8 @@ export const NapcatConfigSchema = Type.Object({
   packetServer: Type.String({ default: '' }),
   o3HookMode: Type.Number({ default: 0 }),
   autoTimeSync: Type.Boolean({ default: true }),
+  sendMessageDelayMs: Type.Number({ default: 0, minimum: 0, maximum: 60000 }),
+  sendMessageRandomDelayMs: Type.Number({ default: 0, minimum: 0, maximum: 60000 }),
   bypass: Type.Optional(Type.Object({
     hook: Type.Boolean({ default: true }),
     window: Type.Boolean({ default: true }),
