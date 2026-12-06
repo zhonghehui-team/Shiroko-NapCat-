@@ -49,14 +49,14 @@ export async function NCoreInitFramework (
   const napcatConfig = loadNapcatConfig(pathWrapper.configPath);
   // console.log('[Shiroko-NapCat] [Napi2NativeLoader]', napi2nativeLoader.nativeExports.enableAllBypasses?.());
   if (process.env['NAPCAT_DISABLE_BYPASS'] !== '1') {
-    const bypassOptions = napcatConfig.bypass ?? {};
+    const bypassOptions = napcatConfig.bypass ?? { hook: true, window: true, module: true, process: true, container: true, js: true };
     const bypassEnabled = napi2nativeLoader.nativeExports.enableAllBypasses?.(bypassOptions);
     if (bypassEnabled) {
-      logger.log('[Shiroko-NapCat] Napi2NativeLoader: 已启用Bypass');
+      logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass 已启用');
     }
-    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Framework模式Bypass配置:', bypassOptions);
+    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Framework模式 Bypass 配置:', bypassOptions);
   } else {
-    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass已通过环境变量禁用');
+    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass 已通过环境变量禁用');
   }
   // nativePacketHandler.onAll((packet) => {
   //     console.log('[Packet]', packet.uin, packet.cmd, packet.hex_data);

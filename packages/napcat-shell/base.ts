@@ -672,10 +672,11 @@ export async function NCoreInitShell () {
   }
   // wrapper.node 加载后立刻启用 Bypass（可通过环境变量禁用）
   if (process.env['NAPCAT_DISABLE_BYPASS'] !== '1') {
-    const bypassOptions = napcatConfig.bypass ?? {};
+    const bypassOptions = napcatConfig.bypass ?? { hook: true, window: true, module: true, process: true, container: true, js: true };
     napi2nativeLoader.nativeExports.enableAllBypasses?.(bypassOptions);
+    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass 已启用');
   } else {
-    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass已通过环境变量禁用');
+    logger.log('[Shiroko-NapCat] Napi2NativeLoader: Bypass 已通过环境变量禁用');
   }
 
   const o3Service = wrapper.NodeIO3MiscService.get();

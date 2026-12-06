@@ -26,7 +26,14 @@ export const NapcatConfigSchema = Type.Object({
   packetServer: Type.String({ default: '' }),
   o3HookMode: Type.Number({ default: 0 }),
   autoTimeSync: Type.Boolean({ default: true }),
-  bypass: Type.Optional(BypassOptionsSchema),
+  bypass: Type.Optional(Type.Object({
+    hook: Type.Boolean({ default: true }),
+    window: Type.Boolean({ default: true }),
+    module: Type.Boolean({ default: true }),
+    process: Type.Boolean({ default: true }),
+    container: Type.Boolean({ default: true }),
+    js: Type.Boolean({ default: true }),
+  }, { default: { hook: true, window: true, module: true, process: true, container: true, js: true } })),
 });
 
 export type NapcatConfig = Static<typeof NapcatConfigSchema>;
